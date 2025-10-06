@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naan Mudhalvan - Single Page Application</title>
+  <style>
+    /* Reset & basics */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f7f9fc;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    nav {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    nav button:hover, nav button.active {
+      background: white;
+      color: #0d47a1;
+      border-color: #0d47a1;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+      min-height: 300px;
+    }
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    section.active {
+      display: block;
+    }
+    h2 {
+      color: #0d47a1;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #0d47a1;
+      padding-bottom: 0.3rem;
+    }
+    .quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      color: #555;
+      border-left: 4px solid #0d47a1;
+      padding-left: 1rem;
+      background: #e3f2fd;
+      border-radius: 5px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+    }
+    input, textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    button.submit-btn {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.3s ease;
+    }
+    button.submit-btn:hover {
+      background: #08306b;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Naan Mudhalvan</h1>
+    <nav>
+      <button data-target="home" class="active">Home</button>
+      <button data-target="about">About</button>
+      <button data-target="quotes">Quotes</button>
+      <button data-target="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="active">
+      <h2>Welcome to Naan Mudhalvan</h2>
+      <p>
+        <strong>Naan Mudhalvan</strong> means "I am the first" in Tamil. It’s about taking initiative, leading, and striving for excellence.
+        This app inspires and motivates you to become the best version of yourself every day.
+      </p>
+    </section>
+
+    <section id="about">
+      <h2>About Naan Mudhalvan</h2>
+      <p>
+        The philosophy of <strong>Naan Mudhalvan</strong> encourages confidence, perseverance, and leadership. It inspires people to take charge of their lives and aim for success.
+      </p>
+      <p>
+        This single page app is designed to be simple, clean, and motivational — helping you focus on what matters.
+      </p>
+    </section>
+
+    <section id="quotes">
+      <h2>Inspirational Quotes</h2>
+      <div class="quote">"Success is not final, failure is not fatal: It is the courage to continue that counts." – Winston Churchill</div>
+      <div class="quote">"Don’t watch the clock; do what it does. Keep going." – Sam Levenson</div>
+      <div class="quote">"The future depends on what you do today." – Mahatma Gandhi</div>
+      <div class="quote">"Be the change that you wish to see in the world." – Mahatma Gandhi</div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <p id="form-status" style="margin-top:1rem;color:green;display:none;">Thank you for reaching out! We will get back to you soon.</p>
+    </section>
+  </main>
+
+  <script>
+    // Navigation tab switching
+    const navButtons = document.querySelectorAll('nav button');
+    const sections = document.querySelectorAll('main section');
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active classes
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        // Add active to clicked
+        button.classList.add('active');
+        const target = button.getAttribute('data-target');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Contact form handling
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simple form submit simulation
+      formStatus.style.display = 'block';
+      contactForm.reset();
+      // Hide the message after 4 seconds
+      setTimeout(() => {
+        formStatus.style.display = 'none';
+      }, 4000);
+    });
+  </script>
+
+</body>
+</html>
